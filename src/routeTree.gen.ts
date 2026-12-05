@@ -10,33 +10,323 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AmbulancesRouteImport } from './routes/ambulances'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as BedsRouteImport } from './routes/beds'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as EmergencyRouteImport } from './routes/emergency'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RecordsRouteImport } from './routes/records'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as WearableRouteImport } from './routes/wearable'
+import { Route as DoctorsIndexRouteImport } from './routes/doctors.index'
+import { Route as DoctorsDoctorIdRouteImport } from './routes/doctors.$doctorId'
+import { Route as HospitalsIndexRouteImport } from './routes/hospitals.index'
+import { Route as HospitalsHospitalIdRouteImport } from './routes/hospitals.$hospitalId'
+import { Route as RolesAmbulanceDriverRouteImport } from './routes/roles.ambulance-driver'
+import { Route as RolesDispatcherRouteImport } from './routes/roles.dispatcher'
+import { Route as RolesDoctorRouteImport } from './routes/roles.doctor'
+import { Route as RolesHospitalAdminRouteImport } from './routes/roles.hospital-admin'
+import { Route as RolesMonitoringRouteImport } from './routes/roles.monitoring'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmbulancesRoute = AmbulancesRouteImport.update({
+  id: '/ambulances',
+  path: '/ambulances',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BedsRoute = BedsRouteImport.update({
+  id: '/beds',
+  path: '/beds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyRoute = EmergencyRouteImport.update({
+  id: '/emergency',
+  path: '/emergency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsRoute = RecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TimelineRoute = TimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WearableRoute = WearableRouteImport.update({
+  id: '/wearable',
+  path: '/wearable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsIndexRoute = DoctorsIndexRouteImport.update({
+  id: '/doctors/',
+  path: '/doctors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsDoctorIdRoute = DoctorsDoctorIdRouteImport.update({
+  id: '/doctors/$doctorId',
+  path: '/doctors/$doctorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HospitalsIndexRoute = HospitalsIndexRouteImport.update({
+  id: '/hospitals/',
+  path: '/hospitals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HospitalsHospitalIdRoute = HospitalsHospitalIdRouteImport.update({
+  id: '/hospitals/$hospitalId',
+  path: '/hospitals/$hospitalId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesAmbulanceDriverRoute = RolesAmbulanceDriverRouteImport.update({
+  id: '/roles/ambulance-driver',
+  path: '/roles/ambulance-driver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesDispatcherRoute = RolesDispatcherRouteImport.update({
+  id: '/roles/dispatcher',
+  path: '/roles/dispatcher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesDoctorRoute = RolesDoctorRouteImport.update({
+  id: '/roles/doctor',
+  path: '/roles/doctor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesHospitalAdminRoute = RolesHospitalAdminRouteImport.update({
+  id: '/roles/hospital-admin',
+  path: '/roles/hospital-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolesMonitoringRoute = RolesMonitoringRouteImport.update({
+  id: '/roles/monitoring',
+  path: '/roles/monitoring',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ambulances': typeof AmbulancesRoute
+  '/assistant': typeof AssistantRoute
+  '/beds': typeof BedsRoute
+  '/contacts': typeof ContactsRoute
+  '/emergency': typeof EmergencyRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/records': typeof RecordsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/timeline': typeof TimelineRoute
+  '/wearable': typeof WearableRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/hospitals/$hospitalId': typeof HospitalsHospitalIdRoute
+  '/roles/ambulance-driver': typeof RolesAmbulanceDriverRoute
+  '/roles/dispatcher': typeof RolesDispatcherRoute
+  '/roles/doctor': typeof RolesDoctorRoute
+  '/roles/hospital-admin': typeof RolesHospitalAdminRoute
+  '/roles/monitoring': typeof RolesMonitoringRoute
+  '/doctors/': typeof DoctorsIndexRoute
+  '/hospitals/': typeof HospitalsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ambulances': typeof AmbulancesRoute
+  '/assistant': typeof AssistantRoute
+  '/beds': typeof BedsRoute
+  '/contacts': typeof ContactsRoute
+  '/emergency': typeof EmergencyRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/records': typeof RecordsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/timeline': typeof TimelineRoute
+  '/wearable': typeof WearableRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/hospitals/$hospitalId': typeof HospitalsHospitalIdRoute
+  '/roles/ambulance-driver': typeof RolesAmbulanceDriverRoute
+  '/roles/dispatcher': typeof RolesDispatcherRoute
+  '/roles/doctor': typeof RolesDoctorRoute
+  '/roles/hospital-admin': typeof RolesHospitalAdminRoute
+  '/roles/monitoring': typeof RolesMonitoringRoute
+  '/doctors': typeof DoctorsIndexRoute
+  '/hospitals': typeof HospitalsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ambulances': typeof AmbulancesRoute
+  '/assistant': typeof AssistantRoute
+  '/beds': typeof BedsRoute
+  '/contacts': typeof ContactsRoute
+  '/emergency': typeof EmergencyRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/records': typeof RecordsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/timeline': typeof TimelineRoute
+  '/wearable': typeof WearableRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
+  '/hospitals/$hospitalId': typeof HospitalsHospitalIdRoute
+  '/roles/ambulance-driver': typeof RolesAmbulanceDriverRoute
+  '/roles/dispatcher': typeof RolesDispatcherRoute
+  '/roles/doctor': typeof RolesDoctorRoute
+  '/roles/hospital-admin': typeof RolesHospitalAdminRoute
+  '/roles/monitoring': typeof RolesMonitoringRoute
+  '/doctors/': typeof DoctorsIndexRoute
+  '/hospitals/': typeof HospitalsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ambulances'
+    | '/assistant'
+    | '/beds'
+    | '/contacts'
+    | '/emergency'
+    | '/notifications'
+    | '/profile'
+    | '/records'
+    | '/reports'
+    | '/settings'
+    | '/support'
+    | '/timeline'
+    | '/wearable'
+    | '/doctors/$doctorId'
+    | '/hospitals/$hospitalId'
+    | '/roles/ambulance-driver'
+    | '/roles/dispatcher'
+    | '/roles/doctor'
+    | '/roles/hospital-admin'
+    | '/roles/monitoring'
+    | '/doctors/'
+    | '/hospitals/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ambulances'
+    | '/assistant'
+    | '/beds'
+    | '/contacts'
+    | '/emergency'
+    | '/notifications'
+    | '/profile'
+    | '/records'
+    | '/reports'
+    | '/settings'
+    | '/support'
+    | '/timeline'
+    | '/wearable'
+    | '/doctors/$doctorId'
+    | '/hospitals/$hospitalId'
+    | '/roles/ambulance-driver'
+    | '/roles/dispatcher'
+    | '/roles/doctor'
+    | '/roles/hospital-admin'
+    | '/roles/monitoring'
+    | '/doctors'
+    | '/hospitals'
+  id:
+    | '__root__'
+    | '/'
+    | '/ambulances'
+    | '/assistant'
+    | '/beds'
+    | '/contacts'
+    | '/emergency'
+    | '/notifications'
+    | '/profile'
+    | '/records'
+    | '/reports'
+    | '/settings'
+    | '/support'
+    | '/timeline'
+    | '/wearable'
+    | '/doctors/$doctorId'
+    | '/hospitals/$hospitalId'
+    | '/roles/ambulance-driver'
+    | '/roles/dispatcher'
+    | '/roles/doctor'
+    | '/roles/hospital-admin'
+    | '/roles/monitoring'
+    | '/doctors/'
+    | '/hospitals/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AmbulancesRoute: typeof AmbulancesRoute
+  AssistantRoute: typeof AssistantRoute
+  BedsRoute: typeof BedsRoute
+  ContactsRoute: typeof ContactsRoute
+  EmergencyRoute: typeof EmergencyRoute
+  NotificationsRoute: typeof NotificationsRoute
+  ProfileRoute: typeof ProfileRoute
+  RecordsRoute: typeof RecordsRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  SupportRoute: typeof SupportRoute
+  TimelineRoute: typeof TimelineRoute
+  WearableRoute: typeof WearableRoute
+  DoctorsDoctorIdRoute: typeof DoctorsDoctorIdRoute
+  HospitalsHospitalIdRoute: typeof HospitalsHospitalIdRoute
+  RolesAmbulanceDriverRoute: typeof RolesAmbulanceDriverRoute
+  RolesDispatcherRoute: typeof RolesDispatcherRoute
+  RolesDoctorRoute: typeof RolesDoctorRoute
+  RolesHospitalAdminRoute: typeof RolesHospitalAdminRoute
+  RolesMonitoringRoute: typeof RolesMonitoringRoute
+  DoctorsIndexRoute: typeof DoctorsIndexRoute
+  HospitalsIndexRoute: typeof HospitalsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +338,187 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ambulances': {
+      id: '/ambulances'
+      path: '/ambulances'
+      fullPath: '/ambulances'
+      preLoaderRoute: typeof AmbulancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beds': {
+      id: '/beds'
+      path: '/beds'
+      fullPath: '/beds'
+      preLoaderRoute: typeof BedsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency': {
+      id: '/emergency'
+      path: '/emergency'
+      fullPath: '/emergency'
+      preLoaderRoute: typeof EmergencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records': {
+      id: '/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/timeline': {
+      id: '/timeline'
+      path: '/timeline'
+      fullPath: '/timeline'
+      preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wearable': {
+      id: '/wearable'
+      path: '/wearable'
+      fullPath: '/wearable'
+      preLoaderRoute: typeof WearableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/': {
+      id: '/doctors/'
+      path: '/doctors'
+      fullPath: '/doctors/'
+      preLoaderRoute: typeof DoctorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/$doctorId': {
+      id: '/doctors/$doctorId'
+      path: '/doctors/$doctorId'
+      fullPath: '/doctors/$doctorId'
+      preLoaderRoute: typeof DoctorsDoctorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hospitals/': {
+      id: '/hospitals/'
+      path: '/hospitals'
+      fullPath: '/hospitals/'
+      preLoaderRoute: typeof HospitalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hospitals/$hospitalId': {
+      id: '/hospitals/$hospitalId'
+      path: '/hospitals/$hospitalId'
+      fullPath: '/hospitals/$hospitalId'
+      preLoaderRoute: typeof HospitalsHospitalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/ambulance-driver': {
+      id: '/roles/ambulance-driver'
+      path: '/roles/ambulance-driver'
+      fullPath: '/roles/ambulance-driver'
+      preLoaderRoute: typeof RolesAmbulanceDriverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/dispatcher': {
+      id: '/roles/dispatcher'
+      path: '/roles/dispatcher'
+      fullPath: '/roles/dispatcher'
+      preLoaderRoute: typeof RolesDispatcherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/doctor': {
+      id: '/roles/doctor'
+      path: '/roles/doctor'
+      fullPath: '/roles/doctor'
+      preLoaderRoute: typeof RolesDoctorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/hospital-admin': {
+      id: '/roles/hospital-admin'
+      path: '/roles/hospital-admin'
+      fullPath: '/roles/hospital-admin'
+      preLoaderRoute: typeof RolesHospitalAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roles/monitoring': {
+      id: '/roles/monitoring'
+      path: '/roles/monitoring'
+      fullPath: '/roles/monitoring'
+      preLoaderRoute: typeof RolesMonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AmbulancesRoute: AmbulancesRoute,
+  AssistantRoute: AssistantRoute,
+  BedsRoute: BedsRoute,
+  ContactsRoute: ContactsRoute,
+  EmergencyRoute: EmergencyRoute,
+  NotificationsRoute: NotificationsRoute,
+  ProfileRoute: ProfileRoute,
+  RecordsRoute: RecordsRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  SupportRoute: SupportRoute,
+  TimelineRoute: TimelineRoute,
+  WearableRoute: WearableRoute,
+  DoctorsDoctorIdRoute: DoctorsDoctorIdRoute,
+  HospitalsHospitalIdRoute: HospitalsHospitalIdRoute,
+  RolesAmbulanceDriverRoute: RolesAmbulanceDriverRoute,
+  RolesDispatcherRoute: RolesDispatcherRoute,
+  RolesDoctorRoute: RolesDoctorRoute,
+  RolesHospitalAdminRoute: RolesHospitalAdminRoute,
+  RolesMonitoringRoute: RolesMonitoringRoute,
+  DoctorsIndexRoute: DoctorsIndexRoute,
+  HospitalsIndexRoute: HospitalsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
