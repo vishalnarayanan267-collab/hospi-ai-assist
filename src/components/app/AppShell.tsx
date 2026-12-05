@@ -15,7 +15,7 @@ import {
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { mobileNav, primaryNav, roleWorkspaces, secondaryNav } from "@/lib/nav";
+import { mobileNav, navigationSections, roleWorkspaces } from "@/lib/nav";
 import { ROLES, useHospinet } from "@/lib/hospinet-store";
 import { patientService } from "@/services";
 import { Avatar, IconButton, Input, Select } from "./ui";
@@ -74,47 +74,48 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="flex flex-col gap-1" aria-label="Main navigation">
-      {primaryNav.map((n) => item(n.to, n.label, n.icon, n.tone))}
+      {navigationSections.map((section) => (
+        <section key={section.label} className="mb-2">
+          <p className="mb-1 mt-3 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {section.label}
+          </p>
+          {section.items.map((n) => item(n.to, n.label, n.icon, n.tone))}
+        </section>
+      ))}
 
-      <p className="mt-4 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Operations
-      </p>
-      {secondaryNav.map((n) => item(n.to, n.label, n.icon))}
-
-      <p className="mt-4 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Workspaces
-      </p>
-      <button
-        onClick={() => setRolesOpen((v) => !v)}
-        aria-expanded={rolesOpen}
-        className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-      >
-        <Users className="size-4.5" />
-        <span className="flex-1 text-left">Role workspaces</span>
-        <ChevronDown className={cn("size-4 transition-transform", rolesOpen && "rotate-180")} />
-      </button>
-      {rolesOpen && (
-        <div className="ml-4 flex flex-col gap-1 border-l border-border pl-3">
-          {roleWorkspaces.map((w) => (
-            <Link
-              key={w.to}
-              to={w.to}
-              onClick={() => {
-                setRole(w.role);
-                onNavigate?.();
-              }}
-              activeProps={{ className: "text-primary" }}
-              inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
-              className="rounded-xl px-2 py-2 text-sm transition-colors"
-            >
-              {w.label}
-            </Link>
-          ))}
-        </div>
-      )}
-      <p className="mt-2 px-3 text-xs text-muted-foreground">
-        Active role: <span className="font-medium text-foreground">{ROLES.find((r) => r.id === role)?.label}</span>
-      </p>
+      <section className="mt-1">
+        <button
+          onClick={() => setRolesOpen((v) => !v)}
+          aria-expanded={rolesOpen}
+          className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+        >
+          <Users className="size-4.5" />
+          <span className="flex-1 text-left">Role workspaces</span>
+          <ChevronDown className={cn("size-4 transition-transform", rolesOpen && "rotate-180")} />
+        </button>
+        {rolesOpen && (
+          <div className="ml-4 flex flex-col gap-1 border-l border-border pl-3">
+            {roleWorkspaces.map((w) => (
+              <Link
+                key={w.to}
+                to={w.to}
+                onClick={() => {
+                  setRole(w.role);
+                  onNavigate?.();
+                }}
+                activeProps={{ className: "text-primary" }}
+                inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
+                className="rounded-xl px-2 py-2 text-sm transition-colors"
+              >
+                {w.label}
+              </Link>
+            ))}
+          </div>
+        )}
+        <p className="mt-2 px-3 text-xs text-muted-foreground">
+          Active role: <span className="font-medium text-foreground">{ROLES.find((r) => r.id === role)?.label}</span>
+        </p>
+      </section>
     </nav>
   );
 }
