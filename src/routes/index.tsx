@@ -5,48 +5,26 @@ import {
   BedDouble,
   Bot,
   Building2,
+  FileText,
   HeartPulse,
   Siren,
-  Sparkles,
   Stethoscope,
+  Users,
 } from "lucide-react";
 
 import { PageHeader, SectionCard } from "@/components/app/primitives";
-import {
-  ActivityList,
-  AIRecommendationCard,
-  ChartCard,
-  HospitalCard,
-  MapPanel,
-  MetricCard,
-  QuickActionCard,
-  Timeline,
-} from "@/components/app/cards";
+import { QuickActionCard } from "@/components/app/cards";
 import { Button } from "@/components/app/ui";
 import { StatusBadge } from "@/components/app/StatusBadge";
-import { EMERGENCY_STEPS, useHospinet } from "@/lib/hospinet-store";
-import {
-  ambulanceService,
-  environmentService,
-  hospitalService,
-  patientService,
-  wearableService,
-} from "@/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "HOSPI-NET Dashboard — Emergency Health Command Centre" },
+      { title: "HOSPI-NET — Healthcare Coordination" },
       {
         name: "description",
         content:
-          "Demonstration vitals, sample hospital capacity, simulated ambulance ETA and AI-assisted triage in one healthcare coordination prototype.",
-      },
-      { property: "og:title", content: "HOSPI-NET Dashboard — Emergency Health Command Centre" },
-      {
-        property: "og:description",
-        content:
-          "Live vitals, nearby hospital beds, ambulance ETA and AI triage in one healthcare emergency coordination dashboard.",
+          "Explore the HOSPI-NET healthcare coordination prototype through dedicated patient care, emergency operations and AI insight workspaces.",
       },
     ],
   }),
@@ -54,221 +32,75 @@ export const Route = createFileRoute("/")({
 });
 
 function Dashboard() {
-  const { emergencyActive, emergencyType, progress, events, selectedHospitalId, reservedBeds, selectHospital, reserveBed } =
-    useHospinet();
-  const me = patientService.me();
-  const wearable = wearableService.data();
-  const env = environmentService.current();
-  const recommended = hospitalService.recommended().slice(0, 3);
-  const top = recommended[0]!;
-  const ambulance = ambulanceService.list()[0]!;
-
-  const steps = EMERGENCY_STEPS.map((s, i) => ({
-    label: s.label,
-    detail: s.detail,
-    time: events.find((e) => e.key === s.key)?.time,
-    state: (i <= progress ? "done" : i === progress + 1 && emergencyActive ? "active" : "pending") as
-      | "done"
-      | "active"
-      | "pending",
-  }));
-
   return (
     <>
       <PageHeader
-        eyebrow={`Good evening, ${me.name.split(" ")[0]}`}
-        title="Emergency command centre"
-        description={`${env.location} · GPS accurate to ${env.gpsAccuracyM} m · ${env.weather}. Everything below runs on prototype data.`}
-        tone={emergencyActive ? "emergency" : "default"}
+        eyebrow="Connected healthcare coordination"
+        title="Welcome to HOSPI-NET"
+        description="A unified prototype for coordinating patient information, hospital resources and emergency response. Choose a workspace to explore its dedicated tools."
         actions={
           <>
-            <StatusBadge tone={emergencyActive ? "emergency" : "success"} dot>
-              {emergencyActive ? `Live · ${emergencyType}` : "No active emergency"}
-            </StatusBadge>
+            <StatusBadge tone="warning" dot>Prototype environment</StatusBadge>
             <Link to="/emergency">
               <Button variant="emergency">
                 <Siren className="size-4" />
-                {emergencyActive ? "Open emergency" : "Trigger SOS"}
+                Open emergency demo
               </Button>
             </Link>
           </>
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          label="Health score"
-          value={me.healthScore}
-          unit="/100"
-          icon={Activity}
-          tone="success"
-          progress={me.healthScore}
-          hint="Composite of vitals, adherence & sleep"
-        />
-        <MetricCard
-          label="Heart rate"
-          value={wearable.live.hr}
-          unit="bpm"
-          icon={HeartPulse}
-          tone="emergency"
-          hint="Sample reading · not a connected sensor"
-        />
-        <MetricCard
-          label="Blood oxygen"
-          value={wearable.live.spo2}
-          unit="%"
-          icon={Activity}
-          tone="warning"
-          hint="Sample reading · not a connected sensor"
-        />
-        <MetricCard
-          label="Nearest ICU bed"
-          value={top.icuBeds.available}
-          unit="free"
-          icon={BedDouble}
-          tone="primary"
-          hint={`${top.name} · ${top.distanceKm} km`}
-        />
+      <div className="mb-6 rounded-2xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
+        <strong>Demonstration only.</strong> Patient records, vitals, hospital capacity, ambulance locations and AI outputs use sample data. Actions do not contact real hospitals or emergency services and must not be used for clinical decisions.
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <AIRecommendationCard
-            title="AI-assisted demo recommendation"
-            body={`${top.name} — ${top.aiReason}. Estimated door-to-care time ${top.etaMin + top.waitingTimeMin} minutes.`}
-            confidence={top.aiScore}
-            actions={
-              <>
-                <Button
-                  size="sm"
-                  onClick={() => selectHospital(top.id, top.name)}
-                >
-                  Select hospital
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    reserveBed(top.id, top.name, "Cardiac ICU bed")
-                  }
-                >
-                  Reserve ICU bed
-                </Button>
-              </>
-            }
-          />
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SectionCard
+          title="Care Coordination"
+          description="Explore patient information and care resources in separate, focused screens."
+          icon={HeartPulse}
+          bodyClassName="grid gap-3 sm:grid-cols-2"
+        >
+          <QuickActionCard label="Patient records" description="View a sample patient profile and medical history" icon={FileText} to="/records" />
+          <QuickActionCard label="Hospitals" description="Browse the demo hospital network" icon={Building2} to="/hospitals" />
+          <QuickActionCard label="Bed availability" description="Review simulated hospital capacity" icon={BedDouble} tone="warning" to="/beds" />
+          <QuickActionCard label="Doctors" description="Explore sample specialists and profiles" icon={Stethoscope} tone="success" to="/doctors" />
+          <QuickActionCard label="Wearable readings" description="See illustrative health readings" icon={Activity} to="/wearable" />
+        </SectionCard>
 
-          <SectionCard
-            title="Simulated ambulance route"
-            description={`${ambulance.vehicleNo} · ${ambulance.driver} · traffic ${ambulance.traffic}`}
-            icon={Ambulance}
-            action={
-              <Link to="/ambulances">
-                <Button size="sm" variant="ghost">
-                  Open tracking
-                </Button>
-              </Link>
-            }
-          >
-            <MapPanel
-              patientLabel={env.location}
-              ambulanceLabel={ambulance.vehicleNo}
-              hospitalLabel={top.name}
-              progress={emergencyActive ? 62 : 30}
-              etaMin={ambulance.etaMin}
-              height={280}
-            />
-          </SectionCard>
+        <SectionCard
+          title="Emergency Operations"
+          description="Follow the coordinated response workflow from a simulated request to the response timeline."
+          icon={Ambulance}
+          bodyClassName="grid gap-3 sm:grid-cols-2"
+        >
+          <QuickActionCard label="Emergency response" description="Start and review the demo SOS workflow" icon={Siren} tone="emergency" to="/emergency" />
+          <QuickActionCard label="Ambulance coordination" description="View simulated vehicle locations and assignments" icon={Ambulance} to="/ambulances" />
+          <QuickActionCard label="Response timeline" description="Follow each step in the sample workflow" icon={Activity} to="/timeline" />
+        </SectionCard>
 
-          <ChartCard
-            title="Vitals today"
-            description="Sample heart-rate and blood-oxygen readings · no wearable connected"
-            data={wearable.today}
-            xKey="t"
-            series={[
-              { key: "hr", label: "Heart rate", color: "var(--color-emergency)" },
-              { key: "spo2", label: "SpO₂", color: "var(--color-primary)" },
-            ]}
-          />
+        <SectionCard
+          title="AI & Insights"
+          description="Explore AI-assisted information and sample reporting tools."
+          icon={Bot}
+          bodyClassName="grid gap-3 sm:grid-cols-2"
+        >
+          <QuickActionCard label="AI assistant" description="Explore prototype guidance and assistance" icon={Bot} to="/assistant" />
+          <QuickActionCard label="Reports & insights" description="Review illustrative reports and summaries" icon={Activity} to="/reports" />
+        </SectionCard>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {recommended.slice(0, 2).map((h) => (
-              <HospitalCard
-                key={h.id}
-                hospital={h}
-                recommended={h.id === top.id}
-                selected={selectedHospitalId === h.id}
-                reservedBed={reservedBeds[h.id]}
-                onSelect={() => selectHospital(h.id, h.name)}
-                onReserve={() => reserveBed(h.id, h.name, "Emergency bed")}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <SectionCard title="Quick actions" icon={Sparkles} bodyClassName="grid gap-3">
-            <QuickActionCard
-              label="Trigger SOS"
-              description="10-step coordinated emergency"
-              icon={Siren}
-              tone="emergency"
-              to="/emergency"
-            />
-            <QuickActionCard
-              label="Find hospitals"
-              description="AI-ranked, bed-aware"
-              icon={Building2}
-              to="/hospitals"
-            />
-            <QuickActionCard
-              label="Bed availability"
-              description="Sample ICU & emergency capacity"
-              icon={BedDouble}
-              tone="warning"
-              to="/beds"
-            />
-            <QuickActionCard
-              label="Ask the assistant"
-              description="Guidance during emergencies"
-              icon={Bot}
-              tone="accent"
-              to="/assistant"
-            />
-            <QuickActionCard
-              label="Consult a doctor"
-              description="Availability & specialisation"
-              icon={Stethoscope}
-              tone="success"
-              to="/doctors"
-            />
-          </SectionCard>
-
-          <SectionCard
-            title="Emergency timeline"
-            description={emergencyActive ? "Simulated coordination progress" : "Starts when the demo SOS is triggered"}
-            action={
-              <Link to="/timeline">
-                <Button size="sm" variant="ghost">
-                  All steps
-                </Button>
-              </Link>
-            }
-          >
-            <Timeline steps={steps.slice(0, 6)} />
-          </SectionCard>
-
-          <SectionCard title="Recent activity">
-            <ActivityList
-              items={[
-                { title: "Wearable alert", detail: "Tachycardia 128 bpm", time: "23:40" },
-                { title: "Records synced", detail: "ABHA records shared", time: "23:45" },
-                { title: "Cardiology review", detail: "Medication adjusted", time: "05 Aug" },
-                { title: "Lipid profile", detail: "LDL flagged high", time: "02 Aug" },
-              ]}
-            />
-          </SectionCard>
-        </div>
+        <SectionCard
+          title="Administration"
+          description="Manage demo preferences, notifications and support resources."
+          icon={Users}
+          bodyClassName="grid gap-3 sm:grid-cols-2"
+        >
+          <QuickActionCard label="Notifications" description="View sample system notifications" icon={Activity} to="/notifications" />
+          <QuickActionCard label="Emergency contacts" description="Review saved demo contacts" icon={Users} to="/contacts" />
+          <QuickActionCard label="Settings" description="Adjust prototype preferences" icon={Activity} to="/settings" />
+          <QuickActionCard label="Help & support" description="Find guidance about the prototype" icon={Users} to="/support" />
+        </SectionCard>
       </div>
     </>
   );
