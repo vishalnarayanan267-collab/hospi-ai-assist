@@ -84,7 +84,7 @@ function EmergencyPage() {
       <PageHeader
         eyebrow="Emergency"
         title={emergencyActive ? `Live emergency · ${emergencyType}` : "Trigger an emergency"}
-        description="One tap shares your location, vitals and records with dispatch, the ambulance crew and the receiving hospital."
+        description="Demo only: one tap starts a simulated workflow using sample location, vitals and records. It does not contact dispatch, an ambulance or a hospital."
         tone="emergency"
         actions={
           emergencyActive ? (
@@ -142,8 +142,8 @@ function EmergencyPage() {
               <button
                 onClick={() => {
                   triggerEmergency(type);
-                  toast.error("SOS sent — dispatch notified", {
-                    description: "Prototype simulation: AI triage and ambulance assignment running.",
+                  toast.info("Demo SOS started — no dispatch was contacted", {
+                    description: "Sample AI triage and ambulance workflow running locally in this demo.",
                   });
                 }}
                 className="pulse-ring mt-6 flex w-full flex-col items-center gap-2 rounded-3xl bg-emergency px-6 py-8 text-emergency-foreground shadow-emergency transition-transform active:scale-[0.98]"
@@ -151,7 +151,7 @@ function EmergencyPage() {
                 <Siren className="size-9" />
                 <span className="text-lg font-semibold">Send SOS now</span>
                 <span className="text-xs opacity-90">
-                  Shares location, vitals and medical records instantly
+                  Simulates sharing sample details · no external data is sent
                 </span>
               </button>
             </SectionCard>
@@ -183,7 +183,7 @@ function EmergencyPage() {
                 </div>
               </SectionCard>
 
-              <SectionCard title="Live route" description={`${ambulance.vehicleNo} · ETA ${ambulance.etaMin} min`}>
+              <SectionCard title="Simulated route" description={`${ambulance.vehicleNo} · ETA ${ambulance.etaMin} min`}>
                 <MapPanel
                   patientLabel={env.location}
                   ambulanceLabel={ambulance.vehicleNo}
@@ -229,7 +229,7 @@ function EmergencyPage() {
             <DataRow label="Insurance" value={me.insurance} />
           </SectionCard>
 
-          <SectionCard title="Live vitals" icon={Sparkles}>
+          <SectionCard title="Sample vitals" icon={Sparkles}>
             <DataRow label="Heart rate" value={`${wearable.live.hr} bpm`} />
             <DataRow label="SpO₂" value={`${wearable.live.spo2}%`} />
             <DataRow label="Blood pressure" value={`${wearable.live.bpSys}/${wearable.live.bpDia}`} />

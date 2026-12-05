@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Live vitals, nearby hospital beds, ambulance ETA and AI triage in one healthcare emergency coordination dashboard.",
+          "Demonstration vitals, sample hospital capacity, simulated ambulance ETA and AI-assisted triage in one healthcare coordination prototype.",
       },
       { property: "og:title", content: "HOSPI-NET Dashboard — Emergency Health Command Centre" },
       {
@@ -111,7 +111,7 @@ function Dashboard() {
           unit="bpm"
           icon={HeartPulse}
           tone="emergency"
-          hint="Sustained tachycardia detected"
+          hint="Sample reading · not a connected sensor"
         />
         <MetricCard
           label="Blood oxygen"
@@ -119,7 +119,7 @@ function Dashboard() {
           unit="%"
           icon={Activity}
           tone="warning"
-          hint="Below your 95% baseline"
+          hint="Sample reading · not a connected sensor"
         />
         <MetricCard
           label="Nearest ICU bed"
@@ -134,7 +134,7 @@ function Dashboard() {
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <AIRecommendationCard
-            title="AI triage recommendation"
+            title="AI-assisted demo recommendation"
             body={`${top.name} — ${top.aiReason}. Estimated door-to-care time ${top.etaMin + top.waitingTimeMin} minutes.`}
             confidence={top.aiScore}
             actions={
@@ -159,7 +159,7 @@ function Dashboard() {
           />
 
           <SectionCard
-            title="Live ambulance tracking"
+            title="Simulated ambulance route"
             description={`${ambulance.vehicleNo} · ${ambulance.driver} · traffic ${ambulance.traffic}`}
             icon={Ambulance}
             action={
@@ -182,7 +182,7 @@ function Dashboard() {
 
           <ChartCard
             title="Vitals today"
-            description="Heart rate and blood oxygen trend from your wearable"
+            description="Sample heart-rate and blood-oxygen readings · no wearable connected"
             data={wearable.today}
             xKey="t"
             series={[
@@ -223,7 +223,7 @@ function Dashboard() {
             />
             <QuickActionCard
               label="Bed availability"
-              description="Live ICU & emergency beds"
+              description="Sample ICU & emergency capacity"
               icon={BedDouble}
               tone="warning"
               to="/beds"
@@ -246,7 +246,7 @@ function Dashboard() {
 
           <SectionCard
             title="Emergency timeline"
-            description={emergencyActive ? "Live coordination progress" : "Starts when SOS is triggered"}
+            description={emergencyActive ? "Simulated coordination progress" : "Starts when the demo SOS is triggered"}
             action={
               <Link to="/timeline">
                 <Button size="sm" variant="ghost">

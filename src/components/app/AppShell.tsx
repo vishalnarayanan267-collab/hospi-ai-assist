@@ -318,16 +318,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="rounded-2xl border border-border bg-surface p-4">
             <StatusBadge tone="success" dot>
-              All systems nominal
+              Prototype demo mode
             </StatusBadge>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-              Prototype build · mock data. Backend coordination not connected.
+              Sample data only. No live dispatch, clinical monitoring or hospital integration.
             </p>
           </div>
         </aside>
 
         <div className="min-w-0 flex-1">
           <TopBar onOpenMenu={() => setDrawer(true)} />
+          <div role="status" className="border-b border-amber-300/60 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">DEMO ENVIRONMENT · Sample patient records, simulated vitals, bed capacity and ambulance movement. No real emergency dispatch or clinical monitoring.</div>
           <EmergencyRibbon />
           <main className="mx-auto w-full max-w-[1280px] px-4 pb-28 pt-6 lg:px-8 lg:pb-12">
             {children}
