@@ -247,3 +247,27 @@ The objective is:
                     ┌─────────────────────┐
                     │ CONTINUOUS MONITORING│
                     └─────────────────────┘
+
+---
+
+## Prototype implementation status — December 2026
+
+The hosted demonstration is a **frontend prototype**. The current experience includes:
+
+- Command dashboard and emergency simulation
+- Hospital directory, facility details and bed-capacity views
+- Ambulance route simulation and dispatcher workspace
+- Doctor directory, doctor workspace and hospital administration workspace
+- Patient profile, medical records, wearable-data visualisation and reports
+- AI assistant with predefined demonstration responses
+- Notifications, emergency timeline, contacts, settings and support
+
+**Important demonstration boundaries**
+
+- Patient identities, records, vital readings, hospital capacity, doctors, ambulance positions, ETAs and AI recommendations are synthetic sample data.
+- SOS, ambulance assignment, bed reservation, doctor notification and timeline actions update local prototype state only. They do not contact emergency services, clinicians or hospitals.
+- No live wearable sensor, GPS tracking, hospital feed, ABHA/ABDM connection, ambulance dispatch API or production AI model is connected.
+- Role workspaces demonstrate different interfaces; they are not production authentication or access control.
+- Do not enter real patient information or use this prototype to make clinical decisions.
+
+The production build is checked by the GitHub Actions workflow in `.github/workflows/ci.yml`.
