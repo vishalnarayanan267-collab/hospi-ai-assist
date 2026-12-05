@@ -25,25 +25,47 @@ export interface NavItem {
   tone?: "emergency";
 }
 
-export const primaryNav: NavItem[] = [
-  { to: "/", label: "Dashboard", icon: Gauge },
-  { to: "/emergency", label: "Emergency", icon: Siren, tone: "emergency" },
-  { to: "/ambulances", label: "Live Ambulances", icon: Ambulance },
-  { to: "/hospitals", label: "Nearby Hospitals", icon: Building2 },
-  { to: "/beds", label: "Bed Availability", icon: BedDouble },
-  { to: "/records", label: "Medical Records", icon: FileText },
-  { to: "/wearable", label: "Wearable Health", icon: HeartPulse },
-  { to: "/doctors", label: "Doctors", icon: Stethoscope },
-  { to: "/assistant", label: "AI Assistant", icon: Bot },
-];
+export interface NavSection {
+  label: string;
+  items: NavItem[];
+}
 
-export const secondaryNav: NavItem[] = [
-  { to: "/notifications", label: "Notifications", icon: Bell },
-  { to: "/reports", label: "Reports", icon: Activity },
-  { to: "/timeline", label: "Emergency Timeline", icon: ListOrdered },
-  { to: "/contacts", label: "Emergency Contacts", icon: PhoneCall },
-  { to: "/settings", label: "Settings", icon: Settings },
-  { to: "/support", label: "Support", icon: LifeBuoy },
+export const navigationSections: NavSection[] = [
+  { label: "Overview", items: [{ to: "/", label: "Dashboard", icon: Gauge }] },
+  {
+    label: "Care Coordination",
+    items: [
+      { to: "/records", label: "Patient records", icon: FileText },
+      { to: "/hospitals", label: "Hospitals", icon: Building2 },
+      { to: "/beds", label: "Bed availability", icon: BedDouble },
+      { to: "/doctors", label: "Doctors", icon: Stethoscope },
+      { to: "/wearable", label: "Wearable readings", icon: HeartPulse },
+    ],
+  },
+  {
+    label: "Emergency Operations",
+    items: [
+      { to: "/emergency", label: "Emergency response", icon: Siren, tone: "emergency" },
+      { to: "/ambulances", label: "Ambulance coordination", icon: Ambulance },
+      { to: "/timeline", label: "Response timeline", icon: ListOrdered },
+    ],
+  },
+  {
+    label: "AI & Insights",
+    items: [
+      { to: "/assistant", label: "AI assistant", icon: Bot },
+      { to: "/reports", label: "Reports & insights", icon: Activity },
+    ],
+  },
+  {
+    label: "Administration",
+    items: [
+      { to: "/notifications", label: "Notifications", icon: Bell },
+      { to: "/contacts", label: "Emergency contacts", icon: PhoneCall },
+      { to: "/settings", label: "Settings", icon: Settings },
+      { to: "/support", label: "Help & support", icon: LifeBuoy },
+    ],
+  },
 ];
 
 export const roleWorkspaces: { role: Role; to: string; label: string }[] = [
@@ -51,15 +73,13 @@ export const roleWorkspaces: { role: Role; to: string; label: string }[] = [
   { role: "hospital-admin", to: "/roles/hospital-admin", label: "Hospital admin" },
   { role: "ambulance-driver", to: "/roles/ambulance-driver", label: "Ambulance driver" },
   { role: "dispatcher", to: "/roles/dispatcher", label: "Dispatcher console" },
-  { role: "system-admin", to: "/roles/monitoring", label: "AI monitoring centre" },
+  { role: "system-admin", to: "/roles/monitoring", label: "System monitoring" },
 ];
-
-export const roleNavIcon = Users;
 
 export const mobileNav: NavItem[] = [
   { to: "/", label: "Home", icon: Gauge },
   { to: "/hospitals", label: "Hospitals", icon: Building2 },
   { to: "/emergency", label: "SOS", icon: Siren, tone: "emergency" },
-  { to: "/ambulances", label: "Tracking", icon: Ambulance },
-  { to: "/assistant", label: "Assistant", icon: Bot },
+  { to: "/ambulances", label: "Ambulances", icon: Ambulance },
+  { to: "/assistant", label: "AI", icon: Bot },
 ];
