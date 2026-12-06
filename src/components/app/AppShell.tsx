@@ -306,9 +306,27 @@ function AccessDenied({ role, pathname }: { role: string; pathname: string }) {\
   );
 }
 
+function AccessDenied({ role, pathname }: { role: string; pathname: string }) {
+  return (
+    <section className="mx-auto mt-12 max-w-xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft" role="alert">
+      <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <Users className="size-5" />
+      </div>
+      <h1 className="mt-4 text-xl font-semibold text-foreground">This workspace is not available for this demo role</h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        The <strong>{role}</strong> demo role cannot open <code>{pathname}</code>. Switch to an appropriate demo role using the selector in the top bar.
+      </p>
+      <p className="mt-4 text-xs text-muted-foreground">This is a prototype screen restriction only. It does not replace server-side authentication or authorization.</p>
+      <Link to="/" className="mt-6 inline-flex rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Return to overview</Link>
+    </section>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
+  const { role } = useHospinet();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const allowed = canAccessPath(role, pathname);
 
   useEffect(() => {
     setDrawer(false);
@@ -323,45 +341,36 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NavList />
           </div>
           <div className="rounded-2xl border border-border bg-surface p-4">
-            <StatusBadge tone="success" dot>
-              Prototype demo mode
-            </StatusBadge>
+            <StatusBadge tone="success" dot>Prototype demo mode</StatusBadge>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-              Sample data only. No live dispatch, clinical monitoring or hospital integration.
+              Sample data only. Role restrictions are for demonstration and are not secure account permissions.
             </p>
           </div>
         </aside>
-
         <div className="min-w-0 flex-1">
           <TopBar onOpenMenu={() => setDrawer(true)} />
-          <div role="status" className="border-b border-amber-300/60 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">DEMO ENVIRONMENT · Sample patient records, simulated vitals, bed capacity and ambulance movement. No real emergency dispatch or clinical monitoring.</div>
+          <div role="status" className="border-b border-amber-300/60 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            DEMO ENVIRONMENT · Sample patient records, simulated vitals, bed capacity and ambulance movement. No real emergency dispatch or clinical monitoring.
+          </div>
           <EmergencyRibbon />
           <main className="mx-auto w-full max-w-[1280px] px-4 pb-28 pt-6 lg:px-8 lg:pb-12">
-            {children}
+            {allowed ? children : <AccessDenied role={role} pathname={pathname} />}
           </main>
         </div>
       </div>
-
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            aria-label="Close navigation"
-            onClick={() => setDrawer(false)}
-            className="absolute inset-0 bg-foreground/40"
-          />
+          <button aria-label="Close navigation" onClick={() => setDrawer(false)} className="absolute inset-0 bg-foreground/40" />
           <div className="absolute inset-y-0 left-0 flex w-[300px] max-w-[85vw] flex-col gap-5 overflow-y-auto bg-sidebar p-4">
             <div className="flex items-center justify-between">
               <Logo />
-              <IconButton label="Close navigation" onClick={() => setDrawer(false)}>
-                <X className="size-4.5" />
-              </IconButton>
+              <IconButton label="Close navigation" onClick={() => setDrawer(false)}><X className="size-4.5" /></IconButton>
             </div>
             <NavList onNavigate={() => setDrawer(false)} />
             <SosButton className="h-12" />
           </div>
         </div>
       )}
-
       <BottomNav />
     </div>
   );
