@@ -267,7 +267,7 @@ The hosted demonstration is a **frontend prototype**. The current experience inc
 - Patient identities, records, vital readings, hospital capacity, doctors, ambulance positions, ETAs and AI recommendations are synthetic sample data.
 - SOS, ambulance assignment, bed reservation, doctor notification and timeline actions update local prototype state only. They do not contact emergency services, clinicians or hospitals.
 - No live wearable sensor, GPS tracking, hospital feed, ABHA/ABDM connection, ambulance dispatch API or production AI model is connected.
-- Role workspaces demonstrate different interfaces; they are not production authentication or access control.
+- Role workspaces now show role-specific navigation and frontend route restrictions for patient, doctor, hospital admin, dispatcher, ambulance driver and system administrator demo views.\n- The role selector is a demonstration control, not a login. These client-side restrictions can be bypassed and do not protect data or API endpoints. Production use still requires authenticated accounts, server-side authorization, patient-to-doctor assignment checks, audit logging and database-level row access policies.
 - Do not enter real patient information or use this prototype to make clinical decisions.
 
 The production build is checked by the GitHub Actions workflow in `.github/workflows/ci.yml`.
