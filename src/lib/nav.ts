@@ -68,7 +68,7 @@ export const navigationSections: NavSection[] = [
   },
 ];
 
-export const roleWorkspaces: { role: Role; to: string; label: string }[] = [
+export const roleWorkspaces: { role: Role; to: string; label: string }[] = [\n  { role: "patient", to: "/", label: "Patient workspace" },
   { role: "doctor", to: "/roles/doctor", label: "Doctor workspace" },
   { role: "hospital-admin", to: "/roles/hospital-admin", label: "Hospital admin" },
   { role: "ambulance-driver", to: "/roles/ambulance-driver", label: "Ambulance driver" },
