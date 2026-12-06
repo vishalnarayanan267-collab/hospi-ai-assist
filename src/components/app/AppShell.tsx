@@ -55,7 +55,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const visibleSections = navigationSections
     .map((section) => ({ ...section, items: section.items.filter((n) => canAccessPath(role, n.to)) }))
     .filter((section) => section.items.length > 0);
-  const visibleWorkspaces = roleWorkspaces.filter((workspace) => workspace.role === role);
+  const visibleWorkspaces = roleWorkspaces;
 
   const item = (to: string, label: string, Icon: typeof Bell, tone?: string) => (
     <Link
@@ -95,7 +95,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
         >
           <Users className="size-4.5" />
-          <span className="flex-1 text-left">Role workspaces</span>
+          <span className="flex-1 text-left">Switch demo role</span>
           <ChevronDown className={cn("size-4 transition-transform", rolesOpen && "rotate-180")} />
         </button>
         {rolesOpen && (
