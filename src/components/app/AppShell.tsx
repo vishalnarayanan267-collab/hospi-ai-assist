@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 import { mobileNav, navigationSections, roleWorkspaces } from "@/lib/nav";
+import { canAccessPath } from "@/lib/access-control";
 import { ROLES, useHospinet } from "@/lib/hospinet-store";
 import { patientService } from "@/services";
 import { Avatar, IconButton, Input, Select } from "./ui";
@@ -50,7 +51,11 @@ function Logo({ compact = false }: { compact?: boolean }) {
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const { role, setRole } = useHospinet();
-  const [rolesOpen, setRolesOpen] = useState(false);
+  const [rolesOpen, setRolesOpen] = useState(true);
+  const visibleSections = navigationSections
+    .map((section) => ({ ...section, items: section.items.filter((n) => canAccessPath(role, n.to)) }))
+    .filter((section) => section.items.length > 0);
+  const visibleWorkspaces = roleWorkspaces.filter((workspace) => workspace.role === role);
 
   const item = (to: string, label: string, Icon: typeof Bell, tone?: string) => (
     <Link
@@ -74,7 +79,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="flex flex-col gap-1" aria-label="Main navigation">
-      {navigationSections.map((section) => (
+      {visibleSections.map((section) => (
         <section key={section.label} className="mb-2">
           <p className="mb-1 mt-3 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {section.label}
@@ -95,7 +100,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
         </button>
         {rolesOpen && (
           <div className="ml-4 flex flex-col gap-1 border-l border-border pl-3">
-            {roleWorkspaces.map((w) => (
+            {visibleWorkspaces.map((w) => (
               <Link
                 key={w.to}
                 to={w.to}
@@ -182,7 +187,7 @@ function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           <Select
             value={role}
             onChange={(e) => setRole(e.target.value as typeof role)}
-            aria-label="Switch role"
+            aria-label="Switch demo role — not a secure login"
             className="hidden h-10 w-40 xl:block"
           >
             {ROLES.map((r) => (
@@ -268,14 +273,14 @@ function EmergencyRibbon() {
   );
 }
 
-function BottomNav() {
+function AccessDenied({ role, pathname }: { role: string; pathname: string }) {\n  return (\n    <section className="mx-auto mt-12 max-w-xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft" role="alert">\n      <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200">\n        <Users className="size-5" />\n      </div>\n      <h1 className="mt-4 text-xl font-semibold text-foreground">This workspace is not available for this demo role</h1>\n      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The <strong>{role}</strong> demo role cannot open <code>{pathname}</code>. Switch to an appropriate demo role using the selector in the top bar.</p>\n      <p className="mt-4 text-xs text-muted-foreground">This is a prototype screen restriction only. It does not replace server-side authentication or authorization.</p>\n      <Link to="/" className="mt-6 inline-flex rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Return to overview</Link>\n    </section>\n  );\n}\n\nfunction BottomNav() {
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-30 border-t border-border glass-panel pb-[env(safe-area-inset-bottom)] lg:hidden"
       aria-label="Mobile navigation"
     >
       <div className="flex items-stretch justify-around">
-        {mobileNav.map((n) => (
+        {visibleMobileNav.map((n) => (
           <Link
             key={n.to}
             to={n.to}
